@@ -229,7 +229,7 @@
 <section id="pcb">
   <p class="section-label">01</p>
   <h2 class="section-title">Solar Car PCB Design</h2>
-  <p class="section-desc">As Power Distribution Lead and Co-Chief Electrical for Texas A&M Solar Car Racing — designed and soldered the 2-layer Driver Control Systems PCB, built a 96%-efficient 12-5V buck converter, and established CAN-BUS telemetry on the MITSUBA motor controller. Led the car through full electrical scrutineering at FSGP 2026.</p>
+  <p class="section-desc">As Power Distribution Lead and Co-Chief Electrical for Texas A&M Solar Car Racing — designed a 4-layer NXP-based Lighting Control PCB that replaced a Nucleo-based design and cut idle current by 70%, built a 96%-efficient 12-5V buck converter, and established CAN-BUS telemetry on the MITSUBA motor controller. Led the car through full electrical scrutineering at FSGP 2026.</p>
 
   <div class="pcb-grid">
     <!-- Schematic card -->
@@ -242,15 +242,15 @@
       </div>
       <div class="card-body">
         <p class="card-index">Project 01a — Power Distribution Lead · Solar Car Racing</p>
-        <h3 class="card-title">DCS Board Schematic</h3>
-        <p class="card-desc">Full schematic for the Driver Control Systems board — NUCLEO-F303K8 MCU, CAN-BUS transceiver (MCP2562), NMOSFETs for load switching, TLC555CP oscillating light timer, throttle conditioning, and SPI header. Paired with a synchronous 12-5V buck converter rated for 4A at 96% peak efficiency.</p>
+        <h3 class="card-title">Lighting Control Board Schematic</h3>
+        <p class="card-desc">Full schematic for the Lighting Control board — an NXP FS32K142HAT0MLHT MCU receives CAN commands and drives the turn signals, horn, and fault light through four protected low-side MOSFETs. A 5V to 3.3V switching regulator, reverse polarity protection, and ESD protection round out the design, which replaced a Nucleo-based board and cut idle current by 70%.</p>
         <div class="card-tags">
           <span class="tag">Altium Designer</span>
-          <span class="tag">STM32 / NUCLEO</span>
+          <span class="tag">NXP S32K142</span>
           <span class="tag">CAN-BUS</span>
-          <span class="tag">Sync Buck Converter</span>
-          <span class="tag">TLC555CP Timer</span>
-          <span class="tag">NMOSFET</span>
+          <span class="tag">Low-Side MOSFETs</span>
+          <span class="tag">Reverse Polarity Protection</span>
+          <span class="tag">ESD Protection</span>
           <span class="tag">FSGP 2026</span>
         </div>
         <a href="#" class="card-link" onclick="openSchematic(); return false;">
@@ -271,13 +271,13 @@
       <div class="card-body">
         <p class="card-index">Project 01b — Altium Designer</p>
         <h3 class="card-title">PCB 3D Layout</h3>
-        <p class="card-desc">2-layer board routed in Altium — controlled trace impedance for CAN differential pair, proper ground pours, and component placement optimized for the solar car's packaging constraints.</p>
+        <p class="card-desc">4-layer Lighting Control board routed in Altium — CAN input to the NXP MCU, four protected low-side MOSFET driver channels with status LEDs for left turn, right turn, horn, and fault, and a compact layout sized for the solar car's packaging constraints.</p>
         <div class="card-tags">
           <span class="tag">Altium Designer</span>
-          <span class="tag">2-Layer PCB</span>
-          <span class="tag">CAN Differential Pair</span>
-          <span class="tag">Ground Pour</span>
-          <span class="tag">DRC Clean</span>
+          <span class="tag">4-Layer PCB</span>
+          <span class="tag">CAN-BUS</span>
+          <span class="tag">3.3V Switching Regulator</span>
+          <span class="tag">70% Lower Idle Current</span>
         </div>
       </div>
     </div>
@@ -793,7 +793,7 @@
           </div>
           <div class="resume-detail-item">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1l1.5 3 3.5.5-2.5 2.5.5 3.5L8 9l-3 1.5.5-3.5L3 4.5 6.5 4z"/></svg>
-            GPA 3.81 · Dean's Honor Roll
+            GPA 3.75 · Dean's Honor Roll
           </div>
         </div>
         <div class="resume-actions">
@@ -876,7 +876,7 @@
 
   // MODAL
   function openSchematic() {
-    document.getElementById('modal-inner').innerHTML = `<iframe class="modal-pdf-frame" src="schematic.pdf" title="DCS Board Schematic"></iframe>`;
+    document.getElementById('modal-inner').innerHTML = `<iframe class="modal-pdf-frame" src="schematic.pdf" title="Lighting Control Board Schematic"></iframe>`;
     openModal();
   }
 
