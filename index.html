@@ -74,7 +74,7 @@
   /* 01 PCB */
   .pcb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
   .pcb-media { background: #111; position: relative; overflow: hidden; border: 1px solid var(--rule); }
-  .pcb-media video { display: block; width: 100%; height: 280px; object-fit: cover; }
+  .pcb-media video, .pcb-media img { display: block; width: 100%; height: 280px; object-fit: cover; }
   .pcb-media-badge { position: absolute; top: 1rem; left: 1rem; background: rgba(0,0,0,0.7); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.15); padding: 0.3rem 0.7rem; font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.7); pointer-events: none; }
   .pcb-schematic-preview { height: 280px; background: #fffdf8; border-bottom: 1px solid var(--rule); display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; overflow: hidden; transition: background 0.2s; }
   .pcb-schematic-preview:hover { background: #fff9f0; }
@@ -263,9 +263,7 @@
     <!-- PCB 3D video card -->
     <div class="card">
       <div class="pcb-media">
-        <video autoplay muted loop playsinline>
-          <source src="pcb_3d.mp4" type="video/mp4">
-        </video>
+        <img src="pcb_3d.png" alt="Lighting Control PCB 3D view in Altium Designer">
         <div class="pcb-media-badge">Altium 3D View</div>
       </div>
       <div class="card-body">
